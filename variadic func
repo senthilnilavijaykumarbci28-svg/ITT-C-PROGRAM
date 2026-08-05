@@ -1,0 +1,64 @@
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define MIN_ELEMENT 1
+#define MAX_ELEMENT 1000000
+
+// Function to calculate the sum of a variable number of arguments
+int sum (int count, ...) {
+    va_list args;
+    int total_sum = 0;
+    
+    // Initialize the argument list
+    va_start(args, count);
+    
+    // Loop through all variable arguments
+    for (int i = 0; i < count; i++) {
+        total_sum += va_arg(args, int);
+    }
+    
+    // Clean up memory reserved for the argument list
+    va_end(args);
+    
+    return total_sum;
+}
+
+// Function to find the minimum of a variable number of arguments
+int min(int count, ...) {
+    va_list args;
+    int min_val = MAX_ELEMENT; // Initialize with the highest possible element value
+    
+    va_start(args, count);
+    
+    for (int i = 0; i < count; i++) {
+        int current = va_arg(args, int);
+        if (current < min_val) {
+            min_val = current;
+        }
+    }
+    
+    va_end(args);
+    
+    return min_val;
+}
+
+// Function to find the maximum of a variable number of arguments
+int max(int count, ...) {
+    va_list args;
+    int max_val = MIN_ELEMENT; // Initialize with the lowest possible element value
+    
+    va_start(args, count);
+    
+    for (int i = 0; i < count; i++) {
+        int current = va_arg(args, int);
+        if (current > max_val) {
+            max_val = current;
+        }
+    }
+    
+    va_end(args);
+    
+    return max_val;
+}
