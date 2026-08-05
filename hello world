@@ -1,0 +1,16 @@
+#include <stdio.h>
+
+int main() {
+    char s[100];
+    
+    // Reads a full line of text from standard input (stdin)
+    scanf("%[^\n]%*c", s);
+      
+    // Print the greeting message on the first line
+    printf("Hello, World!\n");
+    
+    // Print the user input string on the second line
+    printf("%s\n", s);
+    
+    return 0;
+}
